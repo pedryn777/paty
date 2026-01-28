@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paty Nordestina | Catálogo</title>
+
+<style>
+:root {
+  --rosa: #e91e63;
+  --preto: #111;
+  --cinza: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: var(--cinza);
+  color: var(--preto);
+}
+
+header {
+  background: var(--preto);
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+header h1 {
+  color: var(--rosa);
+}
+
+header p {
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 15px;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.card span {
+  color: var(--rosa);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.card button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: var(--rosa);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card button:hover {
+  opacity: 0.9;
+}
+
+/* Carrinho */
+#carrinho {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  padding: 15px;
+}
+
+#carrinho h2 {
+  text-align: center;
+  color: var(--rosa);
+  margin-bottom: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.total {
+  font-weight: bold;
+  margin: 10px 0;
+  text-align: center;
+}
+
+#finalizar {
+  background: var(--preto);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#finalizar:hover {
+  opacity: 0.9;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Paty Nordestina</h1>
+  <p>Moda feminina com envio rápido pelo WhatsApp</p>
+</header>
+
+<div class="container">
+  <div class="produtos" id="listaProdutos"></div>
+</div>
+
+<div id="carrinho">
+  <h2>Carrinho</h2>
+  <div id="itens"></div>
+  <div class="total">Total: R$ <span id="total">0.00</span></div>
+  <div id="finalizar">Finalizar pedido no WhatsApp</div>
+</div>
+
+<footer>
+  © Paty Nordestina — Catálogo Online
+</footer>
+
+<script>
+const whatsapp = "5598984321502";
+
+  const produtos = [
+  { nome: "Vestido Rosa Luxo", preco: 129.90 },
+  { nome: "Conjunto Preto Elegante", preco: 159.90 },
+  { nome: "Blusa Feminina Premium", preco: 79.90 },
+  { nome: "Calça Social Feminina", preco: 139.90 },
+  { nome: "Vestido Longo Sofisticado", preco: 189.90 },
+  { nome: "Conjunto Feminino Chic", preco: 169.90 },
+  { nome: "Vestido Curto Elegante", preco: 119.90 },
+  { nome: "Blusa Manga Bufante", preco: 89.90 },
+  { nome: "Saia Midi Estilosa", preco: 109.90 },
+  { nome: "Conjunto Alfaiataria Feminina", preco: 199.90 },
+
+  { nome: "Vestido Floral Delicado", preco: 139.90 },
+  { nome: "Vestido Tubinho Preto", preco: 149.90 },
+  { nome: "Camisa Social Feminina", preco: 99.90 },
+  { nome: "Calça Pantalona Feminina", preco: 159.90 },
+  { nome: "Vestido Longo Festa", preco: 219.90 },
+  { nome: "Conjunto Casual Premium", preco: 149.90 },
+  { nome: "Blusa Básica Elegante", preco: 69.90 },
+  { nome: "Saia Jeans Feminina", preco: 119.90 },
+  { nome: "Vestido Manga Longa", preco: 169.90 },
+  { nome: "Conjunto Feminino Moderno", preco: 179.90 },
+
+  { nome: "Vestido Midi Luxo", preco: 189.90 },
+  { nome: "Blusa Canelada Feminina", preco: 79.90 },
+  { nome: "Calça Skinny Feminina", preco: 129.90 },
+  { nome: "Vestido Casual Chic", preco: 149.90 },
+  { nome: "Conjunto Feminino Rosa", preco: 169.90 },
+  { nome: "Vestido Elegante Premium", preco: 199.90 },
+  { nome: "Blusa Feminina Estilo Social", preco: 89.90 },
+  { nome: "Saia Longa Feminina", preco: 139.90 },
+  { nome: "Vestido Preto Clássico", preco: 159.90 },
+  { nome: "Conjunto Feminino Luxo", preco: 219.90 }
+];
+
+let carrinho = [];
+
+const lista = document.getElementById("listaProdutos");
+const itens = document.getElementById("itens");
+const totalSpan = document.getElementById("total");
+
+produtos.forEach((p, i) => {
+  lista.innerHTML += `
+    <div class="card">
+      <img src="https://via.placeholder.com/300x350?text=Produto">
+      <h3>${p.nome}</h3>
+      <span>R$ ${p.preco.toFixed(2)}</span>
+      <button onclick="addCarrinho(${i})">Adicionar</button>
+    </div>
+  `;
+});
+
+function addCarrinho(i) {
+  carrinho.push(produtos[i]);
+  renderCarrinho();
+}
+
+function renderCarrinho() {
+  itens.innerHTML = "";
+  let total = 0;
+
+  carrinho.forEach(p => {
+    itens.innerHTML += `<div class="item"><span>${p.nome}</span><span>R$ ${p.preco.toFixed(2)}</span></div>`;
+    total += p.preco;
+  });
+
+  totalSpan.innerText = total.toFixed(2);
+}
+
+document.getElementById("finalizar").onclick = () => {
+  if (carrinho.length === 0) return alert("Carrinho vazio!");
+
+  let msg = "Olá! Gostaria de fazer o pedido:%0A";
+  carrinho.forEach(p => {
+    msg += `- ${p.nome} (R$ ${p.preco.toFixed(2)})%0A`;
+  });
+  msg += `%0ATotal: R$ ${totalSpan.innerText}`;
+
+  window.open(`https://wa.me/${whatsapp}?text=${msg}`, "_blank");
+};
+</script>
+
+</body>
+</html>
